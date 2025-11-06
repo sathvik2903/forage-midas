@@ -45,7 +45,7 @@ Midas Core is a distributed banking system that handles financial transactions, 
 ## Author
 
 **Sathvik**  
-Electronics Engineering Student  
+Computer Science and Engineering Student  
 [LinkedIn](https://www.linkedin.com/in/sathvik2903)
 
 ---
