@@ -7,6 +7,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.kafka.test.context.EmbeddedKafka;
 import org.springframework.test.annotation.DirtiesContext;
+import com.jpmc.midascore.component.KafkaProducer;
+import com.jpmc.midascore.entity.UserRecord;
+import com.jpmc.midascore.repository.UserRepository;
 
 @SpringBootTest
 @DirtiesContext
@@ -23,6 +26,9 @@ public class TaskFourTests {
     @Autowired
     private FileLoader fileLoader;
 
+    @Autowired
+    private UserRepository userRepository;
+
     @Test
     void task_four_verifier() throws InterruptedException {
         userPopulator.populate();
@@ -32,15 +38,27 @@ public class TaskFourTests {
         }
         Thread.sleep(2000);
 
+        // Query wilbur's balance
+        UserRecord wilbur = userRepository.findByName("wilbur").orElse(null);
+        if (wilbur != null) {
+            System.out.println("===========================================================");
+            System.out.println("Wilbur's balance: " + wilbur.getBalance());
+            System.out.println("Wilbur's balance (rounded down): " + (int) Math.floor(wilbur.getBalance()));
+            System.out.println("===========================================================");
+
+            logger.info("----------------------------------------------------------");
+            logger.info("Wilbur's balance: " + wilbur.getBalance());
+            logger.info("Wilbur's balance (rounded down): " + (int) Math.floor(wilbur.getBalance()));
+            logger.info("----------------------------------------------------------");
+        } else {
+            System.out.println("Wilbur user not found!");
+            logger.info("Wilbur user not found!");
+        }
 
         logger.info("----------------------------------------------------------");
         logger.info("----------------------------------------------------------");
         logger.info("----------------------------------------------------------");
-        logger.info("use your debugger to find out what wilbur's balance is after all transactions are processed");
-        logger.info("kill this test once you find the answer");
-        while (true) {
-            Thread.sleep(20000);
-            logger.info("...");
-        }
+        logger.info("Task completed! Check the balance above.");
+        logger.info("You can now kill this test.");
     }
 }

@@ -1,6 +1,7 @@
 package com.jpmc.midascore;
 
-import com.jpmc.midascore.foundation.Balance;
+import com.jpmc.midascore.entity.Balance;
+
 import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
